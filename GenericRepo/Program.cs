@@ -1,6 +1,7 @@
 using GenericRepo;
 using GenericRepo.Interface;
 using GenericRepo.Service;
+using GenericRepo.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,6 +16,7 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<ApiContext>(x => x.UseSqlServer(builder.Configuration.GetConnectionString("dbcon")));
 
 builder.Services.AddScoped(typeof(IgenericRepo<>), typeof(GenericRepo<>));
+builder.Services.AddScoped<UserService>();
 
 var app = builder.Build();
 

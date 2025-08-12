@@ -1,5 +1,5 @@
-﻿using GenericRepo.Interface;
-using GenericRepo.Models;
+﻿using GenericRepo.Models;
+using GenericRepo.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GenericRepo.Controllers
@@ -8,17 +8,17 @@ namespace GenericRepo.Controllers
     [ApiController]
     public class UserController : ControllerBase
     {
-        private readonly IgenericRepo<users> _igenericRepo;
-        public UserController(IgenericRepo<users> igenericRepo)
+        private readonly UserService _userService;
+        public UserController(UserService userService)
         {
-            _igenericRepo = igenericRepo;
+            _userService = userService;
         }
 
 
         [HttpPost]
-        public Task<users> add(users obj)
+        public async Task<users> add(users obj)
         {
-            var user = _igenericRepo.add(obj);
+            var user = await _userService.Adduser(obj);
             if (user != null)
             {
                 return user;
@@ -27,20 +27,20 @@ namespace GenericRepo.Controllers
         }
 
         [HttpGet]
-        public Task<List<users>> GetAll()
+        public async Task<IActionResult> GetAll()
         {
-            var user = _igenericRepo.GetAll();
+            var user = await _userService.GetallUser();
             if (user != null)
             {
-                return user;
+                return Ok(user);
             }
-            throw new MissingFieldException();
+            return NotFound();
         }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
         {
-            var user = await _igenericRepo.GetById(id);
+            var user = await _userService.GetById(id);
             if (user != null)
             {
                 return Ok(user);
@@ -51,20 +51,20 @@ namespace GenericRepo.Controllers
 
 
         [HttpPut("{id}")]
-        public async Task<users> Update(users obj, int id)
+        public async Task<IActionResult> Update(users obj, int id)
         {
-            var user = await _igenericRepo.Update(obj, id);
+            var user = await _userService.Update(obj, id);
             if (user != null)
             {
-                return user;
+                return Ok(user);
             }
-            throw new FileNotFoundException();
+            return NotFound();
         }
 
         [HttpDelete]
         public async Task<IActionResult> Delete(int id)
         {
-            var result = await _igenericRepo.Delete(id);
+            var result = await _userService.Delete(id);
             if (result)
             {
                 return Ok($"User with ID {id} deleted.");

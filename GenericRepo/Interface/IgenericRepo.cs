@@ -2,10 +2,11 @@
 {
     public interface IgenericRepo<T> where T : class
     {
-        Task<T> add(T obj);
-        Task<List<T>> GetAll();
+        Task add(T obj);
+        Task<IEnumerable<T>> GetAll();
         Task<T> GetById(int id);
-        Task<T> Update(T obj, int id);
-        Task<bool> Delete(int id);
+        Task Update(T obj);
+        Task Delete(T obj);
+        Task SaveChanges();
     }
 }
